@@ -1,104 +1,122 @@
-# Gemini PDF Chatbot
+# 🤖 AI PDF Assistant
 
-Gemini PDF Chatbot is a Streamlit-based application that allows users to chat with a conversational AI model trained on PDF documents. The chatbot extracts information from uploaded PDF files and answers user questions based on the provided context.
-<https://gmultichat.streamlit.app/>
+An AI-powered PDF chatbot built with **Streamlit**, **Google Gemini**, **LangChain**, and **FAISS**. Upload one or more PDF documents and ask questions in natural language. The chatbot retrieves relevant content from the PDFs and answers using Retrieval-Augmented Generation (RAG).
 
-<https://github.com/kaifcoder/gemini_multipdf_chat/assets/57701861/f6a841af-a92d-4e54-a4fd-4a52117e17f6>
+---
 
-## Features
+## ✨ Features
 
-- **PDF Upload:** Users can upload multiple PDF files.
-- **Text Extraction:** Extracts text from uploaded PDF files.
-- **Conversational AI:** Uses the Gemini conversational AI model to answer user questions.
-- **Chat Interface:** Provides a chat interface to interact with the chatbot.
+- 📄 Upload PDF documents
+- 🤖 Ask questions in natural language
+- 🧠 Google Gemini powered responses
+- 🔍 Semantic search using FAISS vector database
+- 📚 LangChain RAG pipeline
+- 💬 Chat interface with conversation history
+- 🎨 Modern dark-themed UI
 
-## Getting Started
+---
 
-If you have docker installed, you can run the application using the following command:
+## 🛠 Tech Stack
 
-- Obtain a Google API key and set it in the `.env` file.
+- Python
+- Streamlit
+- Google Gemini API
+- LangChain
+- FAISS
+- PyPDF
+- python-dotenv
 
-   ```.env
-   GOOGLE_API_KEY=your_api_key_here
-   ```
+---
+
+## 📸 Screenshots
+
+> Add screenshots here after deploying or running the application.
+
+---
+
+## 🚀 Installation
+
+### 1. Clone the repository
 
 ```bash
-docker compose up --build
+git clone https://github.com/SiddharthaNaik06/AI-PDF-Chatbot.git
+cd AI-PDF-Chatbot
 ```
 
-Your application will be available at <http://localhost:8501>.
+### 2. Create a virtual environment
 
-### Deploying your application to the cloud
+```bash
+python -m venv venv
+```
 
-First, build your image, e.g.: `docker build -t myapp .`.
-If your cloud uses a different CPU architecture than your development
-machine (e.g., you are on a Mac M1 and your cloud provider is amd64),
-you'll want to build the image for that platform, e.g.:
-`docker build --platform=linux/amd64 -t myapp .`.
+### 3. Activate it
 
-Then, push it to your registry, e.g. `docker push myregistry.com/myapp`.
+Windows
 
-Consult Docker's [getting started](https://docs.docker.com/go/get-started-sharing/)
-docs for more detail on building and pushing.
+```bash
+venv\Scripts\activate
+```
 
-### References
+Linux / macOS
 
-- [Docker's Python guide](https://docs.docker.com/language/python/)
+```bash
+source venv/bin/activate
+```
 
-## Local Development
+### 4. Install dependencies
 
-Follow these instructions to set up and run this project on your local machine.
+```bash
+pip install -r requirements.txt
+```
 
-   **Note:** This project requires Python 3.10 or higher.
+### 5. Create a `.env` file
 
-1. **Clone the Repository:**
+```env
+GOOGLE_API_KEY=YOUR_API_KEY
+```
 
-   ```bash
-   git clone https://github.com/your-username/gemini-pdf-chatbot.git
-   ```
+### 6. Run the application
 
-2. **Install Dependencies:**
+```bash
+streamlit run app.py
+```
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+---
 
-3. **Set up Google API Key:**
-   - Obtain a Google API key and set it in the `.env` file.
+## 📂 Project Structure
 
-   ```bash
-   GOOGLE_API_KEY=your_api_key_here
-   ```
+```
+AI-PDF-Chatbot/
+│
+├── app.py
+├── styles.py
+├── requirements.txt
+├── README.md
+├── .env.example
+└── LICENSE
+```
 
-4. **Run the Application:**
+---
 
-   ```bash
-   streamlit run main.py
-   ```
+## 🔮 Future Improvements
 
-5. **Upload PDFs:**
-   - Use the sidebar to upload PDF files.
-   - Click on "Submit & Process" to extract text and generate embeddings.
+- Multiple PDF management
+- Page number citations
+- Better UI/UX
+- Export chat history
+- Authentication
+- Cloud deployment
 
-6. **Chat Interface:**
-   - Chat with the AI in the main interface.
+---
 
-## Project Structure
+## 📌 Notes
 
-- `app.py`: Main application script.
-- `.env`: file which will contain your environment variable.
-- `requirements.txt`: Python packages required for working of the app.
-- `README.md`: Project documentation.
+This project is based on an open-source AI PDF chatbot and has been updated and customized to work with the latest Google Gemini API and modern LangChain packages.
 
-## Dependencies
+---
 
-- PyPDF2
-- langchain
-- Streamlit
-- google.generativeai
-- dotenv
+## 👨‍💻 Author
 
-## Acknowledgments
+**Siddharth Naik**
 
-- [Google Gemini](https://ai.google.com/): For providing the underlying language model.
-- [Streamlit](https://streamlit.io/): For the user interface framework.
+GitHub: https://github.com/SiddharthaNaik06

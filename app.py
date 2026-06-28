@@ -15,6 +15,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_classic.chains.question_answering import load_qa_chain
 from langchain_core.prompts import PromptTemplate
 from dotenv import load_dotenv
+from styles import load_css
 
 load_dotenv()
 os.getenv("GOOGLE_API_KEY")
@@ -118,29 +119,46 @@ def user_input(user_question):
 
 def main():
     st.set_page_config(
-        page_title="Gemini PDF Chatbot",
-        page_icon="🤖"
+        page_title="AI PDF Chatbot",
+        page_icon="🤖",
+        layout="wide",
+        initial_sidebar_state="expanded"
     )
+    load_css()
 
     # Sidebar for uploading PDF files
     with st.sidebar:
-        st.title("Menu:")
+        st.title("Document Menu:")
         pdf_docs = st.file_uploader(
-            "Upload your PDF Files and Click on the Submit & Process Button", accept_multiple_files=True)
+            "Upload one or more PDF files", accept_multiple_files=True)
         if st.button("Submit & Process"):
             if pdf_docs:
                 with st.spinner("Processing..."):
                     raw_text = get_pdf_text(pdf_docs)
                     text_chunks = get_text_chunks(raw_text)
                     if get_vector_store(text_chunks):
-                        st.success("Done")
+                        st.success("Document processed successfully!")
             else:
                 st.error("Please upload at least one PDF file before processing.")
 
     # Main content area for displaying chat messages
-    st.title("Chat with PDF files using Gemini🤖")
-    st.write("Welcome to the chat!")
+    st.markdown("<br>", unsafe_allow_html=True)
+    st.title("AI PDF Chatbot")
+    st.caption("Ask questions about your documents using Gemini AI")
+    st.markdown(
+    """
+    Ask anything about your uploaded PDF.
+
+    Examples:
+    - Summarize this document
+    - What are the key skills?
+    - Explain page 3
+    - List all projects
+    """
+    )
     st.sidebar.button('Clear Chat History', on_click=clear_chat_history)
+    st.markdown("---")
+    st.caption("Built by Siddharth Naik • Powered by Gemini + FAISS + Streamlit")
 
     # Chat input
     # Placeholder for chat messages
