@@ -26,14 +26,6 @@ An AI-powered PDF chatbot built with **Streamlit**, **Google Gemini**, **LangCha
 - PyPDF
 - python-dotenv
 
----
-
-## 📸 Screenshots
-
-> Add screenshots here after deploying or running the application.
-
----
-
 ## 🚀 Installation
 
 ### 1. Clone the repository
